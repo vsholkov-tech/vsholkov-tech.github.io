@@ -25,14 +25,14 @@
     <meta property="og:title" content="Vasiliy Sholkov | Turning Data Into Profit">
     <meta property="og:description" content="Bridging the gap between business, production and technology. DWH, BI and AI/ML for Manufacturing, Construction and Retail.">
     <meta property="og:url" content="https://vsholkov-tech.github.io/">
-    <meta property="og:image" content="https://vsholkov-tech.github.io/og-image.jpg">
+    <meta property="og:image" content="https://vsholkov-tech.github.io/og-image.jpg?v=2">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
     <meta property="og:image:alt" content="Vasiliy Sholkov — Business Development Manager, A2 Consulting">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="Vasiliy Sholkov | Turning Data Into Profit">
     <meta name="twitter:description" content="DWH, BI and AI/ML for Manufacturing, Construction and Retail.">
-    <meta name="twitter:image" content="https://vsholkov-tech.github.io/og-image.jpg">
+    <meta name="twitter:image" content="https://vsholkov-tech.github.io/og-image.jpg?v=2">
     <link rel="canonical" href="https://vsholkov-tech.github.io/">
 
     <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
@@ -113,13 +113,32 @@
             -webkit-font-smoothing: antialiased;
         }
 
+        /* === ФОН: СВЕТОВЫЕ ЛИНИИ (взяты из баннера LinkedIn) ===
+           Отдельный fixed-слой, а не background-attachment: fixed — последний
+           на iOS Safari работает нестабильно и «дёргается» при прокрутке.
+           z-index -2: под «сиянием» (body::before), но над заливкой html.
+           Файл лежит на своём слое, поэтому анимация сияния его не сдвигает —
+           иначе светлые линии уезжали бы в колонку с текстом. */
+        body::after {
+            content: '';
+            position: fixed;
+            inset: 0;
+            z-index: -2;
+            pointer-events: none;
+            background-image: url('bg.webp');
+            background-size: cover;
+            background-position: center top;
+            background-repeat: no-repeat;
+        }
+
         /* === ФОН: МЯГКОЕ СИЯНИЕ (Aurora) ===
            Медленно перетекающие цветовые пятна для ощущения глубины.
-           Пиковая непрозрачность 0.20 — намеренно: при большем значении
-           фон светлеет настолько, что --text-muted и акцентный текст
-           уходят ниже порога AA 4.5:1 (проверено расчётом по WCAG).
-           filter: blur() сознательно не используется — размытые градиенты
-           дают тот же эффект, но не стоят GPU-времени на слабых телефонах. */
+           Ложится ПОВЕРХ световых линий. Непрозрачность 0.18/0.14/0.12
+           подобрана расчётом по WCAG: картинка под сиянием добавляет
+           яркости, поэтому прежние 0.25/0.20/0.17 увели бы --text-muted
+           ниже порога AA 4.5:1. filter: blur() сознательно не используется —
+           размытые градиенты дают тот же эффект, но не стоят GPU-времени
+           на слабых телефонах. */
         body::before {
             content: '';
             position: fixed;
@@ -127,9 +146,9 @@
             z-index: -1;
             pointer-events: none;
             background:
-                radial-gradient(42% 42% at 18% 22%, rgba(59, 130, 246, 0.25), transparent 68%),
-                radial-gradient(38% 38% at 80% 58%, rgba(167, 139, 250, 0.20), transparent 68%),
-                radial-gradient(46% 46% at 52% 92%, rgba(56, 189, 248, 0.17), transparent 70%);
+                radial-gradient(42% 42% at 18% 22%, rgba(59, 130, 246, 0.18), transparent 68%),
+                radial-gradient(38% 38% at 80% 58%, rgba(167, 139, 250, 0.14), transparent 68%),
+                radial-gradient(46% 46% at 52% 92%, rgba(56, 189, 248, 0.12), transparent 70%);
             animation: aurora-drift 30s ease-in-out infinite alternate;
             will-change: transform;
         }
@@ -138,6 +157,13 @@
             0%   { transform: translate3d(-3%, -2%, 0) scale(1); }
             50%  { transform: translate3d(2%, 3%, 0) scale(1.06); }
             100% { transform: translate3d(4%, -3%, 0) scale(1.04); }
+        }
+
+        /* На телефоне десктопная картинка при cover обрезается так, что линии
+           уходят под портрет. Здесь отдельный портретный файл: линии идут
+           по всей ширине сверху и гаснут до начала текста. */
+        @media (max-width: 850px) {
+            body::after { background-image: url('bg-mobile.webp'); }
         }
 
         .container { max-width: 1000px; margin: 0 auto; padding: 40px 20px; }
@@ -795,6 +821,7 @@
             :root { --bg-color: #fff; --card-bg: #fff; --text-main: #111; --text-muted: #444; --border-color: #ccc; }
             html, body { background: #fff; color: #111; }
             body::before { display: none; } /* сияние на печати = грязь на бумаге */
+            body::after { display: none; }  /* световые линии — тоже */
             .cta-group, .qr-code-container, .save-contact, .lang-switch, .sticky-cta { display: none !important; }
             .impact-section { background: #fff; }
             .logos-container img { filter: grayscale(1) brightness(0.4); }
