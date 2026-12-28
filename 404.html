@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Page Not Found | Vasiliy Sholkov</title>
+    <meta name="description" content="The page you are looking for does not exist. Return to the main page.">
+    <meta name="robots" content="noindex, follow">
+    <meta name="theme-color" content="#0f172a">
+
+    <!-- ==================================================================
+         Служебная страница GitHub Pages. Отдаётся на ЛЮБОМ несуществующем
+         адресе сайта — в том числе на вложенном, например /foo/bar/.
+         Поэтому все пути здесь АБСОЛЮТНЫЕ (от корня): относительный
+         bg.webp на /foo/bar искался бы в /foo/ и не нашёлся.
+         Ссылки на главную — тоже от корня.
+         ================================================================== -->
+
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+
+    <!-- Язык выставляется ДО отрисовки, чтобы не было «вспышки» другого языка.
+         По умолчанию английский; ?lang=ru открывает сразу русскую версию. -->
+    <script>
+    (function () {
+        try {
+            var l = new URLSearchParams(location.search).get('lang');
+            l = (l === 'ru' || l === 'en') ? l : 'en';
+            document.documentElement.lang = l;
+            document.documentElement.setAttribute('data-lang', l);
+        } catch (e) { /* оставляем значение по умолчанию из разметки */ }
+    })();
+    </script>
+
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --text-main: #f8fafc;
+            --text-muted: #a4b3c8;
+            --accent-color: #4DA8E5;
+            --accent-text: #4DA8E5;
+            --accent-hover: #56BBFF;
+            --card-bg: #1e293b;
+            --border-color: #64748b;
+            --success-color: #047857;
+            --success-hover: #065f46;
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        html { background-color: var(--bg-color); }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: transparent;
+            color: var(--text-main);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Световые линии — тот же фон, что и на главной */
+        body::after {
+            content: '';
+            position: fixed;
+            inset: 0;
+            z-index: -2;
+            pointer-events: none;
+            background-image: url('/bg.webp');
+            background-size: cover;
+            background-position: center top;
+            background-repeat: no-repeat;
+        }
+
+        /* Мягкое сияние (Aurora) */
+        body::before {
+            content: '';
+            position: fixed;
+            inset: -15%;
+            z-index: -1;
+            pointer-events: none;
+            background:
+                radial-gradient(42% 42% at 18% 22%, rgba(77, 168, 229, 0.18), transparent 68%),
+                radial-gradient(38% 38% at 80% 58%, rgba(90, 140, 235, 0.14), transparent 68%),
+                radial-gradient(46% 46% at 52% 92%, rgba(86, 187, 255, 0.12), transparent 70%);
+            animation: aurora-drift 30s ease-in-out infinite alternate;
+            will-change: transform;
+        }
+
+        @keyframes aurora-drift {
+            0%   { transform: translate3d(-3%, -2%, 0) scale(1); }
+            50%  { transform: translate3d(2%, 3%, 0) scale(1.06); }
+            100% { transform: translate3d(4%, -3%, 0) scale(1.04); }
+        }
+
+        @media (max-width: 850px) {
+            body::after { background-image: url('/bg-mobile.webp'); }
+        }
+
+        /* Переключатель языка: текст в разметке дважды, переключение через CSS */
+        html[data-lang="en"] [data-lang-ru] { display: none; }
+        html[data-lang="ru"] [data-lang-en] { display: none; }
+
+        .lang-switch {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background-color: rgba(30, 41, 59, 0.85);
+            -webkit-backdrop-filter: blur(10px);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+            padding: 8px 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            font: inherit;
+            font-weight: 700;
+            font-size: 0.9rem;
+            transition: border-color .25s ease, color .25s ease, background-color .25s ease;
+            z-index: 1000;
+        }
+
+        .lang-switch:hover { border-color: var(--accent-color); color: var(--accent-text); background-color: rgba(30, 41, 59, 1); }
+
+        .lang-switch-icon { width: 17px; height: 17px; flex: 0 0 auto; opacity: 0.85; }
+
+        a:focus-visible, button:focus-visible {
+            outline: 3px solid var(--accent-text);
+            outline-offset: 3px;
+            border-radius: 6px;
+        }
+
+        main {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 90px 20px 60px;
+        }
+
+        .notfound {
+            max-width: 620px;
+            width: 100%;
+            text-align: center;
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 56px 40px;
+            box-shadow: 0 20px 60px rgba(2, 6, 23, 0.45);
+        }
+
+        .notfound-code {
+            font-size: clamp(4.5rem, 16vw, 7rem);
+            font-weight: 800;
+            line-height: 1;
+            letter-spacing: -0.04em;
+            background: linear-gradient(to right, #4DA8E5, #a78bfa);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            color: #4DA8E5; /* фолбэк, если градиентный текст не поддержан */
+            margin-bottom: 10px;
+        }
+
+        h1 {
+            font-size: clamp(1.4rem, 4vw, 1.9rem);
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            margin-bottom: 16px;
+        }
+
+        .notfound-text {
+            color: var(--text-muted);
+            font-size: 1.05rem;
+            margin-bottom: 34px;
+        }
+
+        .notfound-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            justify-content: center;
+        }
+
+        .btn-primary, .btn-secondary {
+            display: inline-block;
+            text-decoration: none;
+            padding: 14px 28px;
+            border-radius: 8px;
+            font-size: 1.05rem;
+            transition: background-color .25s ease, transform .25s ease, border-color .25s ease;
+        }
+
+        .btn-primary {
+            background-color: var(--success-color);
+            color: #fff;
+            font-weight: 700;
+            box-shadow: 0 4px 14px rgba(4, 120, 87, 0.45);
+        }
+
+        .btn-primary:hover { background-color: var(--success-hover); transform: translateY(-2px); }
+
+        .btn-secondary {
+            background-color: transparent;
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+            font-weight: 600;
+        }
+
+        .btn-secondary:hover { background-color: rgba(15, 23, 42, 0.6); border-color: var(--accent-color); }
+
+        body > footer {
+            text-align: center;
+            padding: 30px 20px 50px;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            border-top: 1px solid var(--border-color);
+        }
+
+        body > footer a { color: var(--accent-text); text-decoration: none; font-weight: 600; }
+        body > footer a:hover { text-decoration: underline; }
+
+        .footer-slogan { margin-top: 6px; font-size: 0.85rem; opacity: 0.8; }
+
+        @media (max-width: 850px) {
+            .lang-switch { top: 10px; right: 10px; padding: 6px 12px; }
+            .notfound { padding: 44px 24px; }
+            .btn-primary, .btn-secondary { width: 100%; text-align: center; }
+        }
+
+        @media print {
+            :root { --bg-color: #fff; --card-bg: #fff; --text-main: #111; --text-muted: #444; --border-color: #ccc; }
+            html, body { background: #fff; color: #111; }
+            body::before, body::after { display: none; }
+            .lang-switch, .notfound-actions { display: none !important; }
+        }
+    </style>
+</head>
+<body>
+
+<button type="button" class="lang-switch" id="langBtn" aria-label="Switch language to Russian">
+    <svg class="lang-switch-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"
+         stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+        <circle cx="12" cy="12" r="9"></circle>
+        <path d="M3 12h18"></path>
+        <path d="M12 3a14 14 0 0 1 0 18a14 14 0 0 1 0-18z"></path>
+    </svg>
+    <span id="langBtnLabel">RU</span>
+</button>
+
+<main>
+    <div class="notfound">
+        <p class="notfound-code">404</p>
+
+        <h1>
+            <span data-lang-en>This page was not found</span>
+            <span data-lang-ru lang="ru">Страница не найдена</span>
+        </h1>
+
+        <p class="notfound-text">
+            <span data-lang-en>The address may be mistyped, or the page has been moved. Let's get you back on track.</span>
+            <span data-lang-ru lang="ru">Возможно, адрес указан с опечаткой или страница была перемещена. Вернёмся на главную.</span>
+        </p>
+
+        <div class="notfound-actions">
+            <a class="btn-primary" href="/">
+                <span data-lang-en>Go to the main page</span>
+                <span data-lang-ru lang="ru">Перейти на главную</span>
+            </a>
+            <a class="btn-secondary" href="https://calendly.com/vasiliy-sholkov/30min" target="_blank" rel="noopener noreferrer">
+                <span data-lang-en>Book a Strategy Call</span>
+                <span data-lang-ru lang="ru">Записаться на консультацию</span>
+            </a>
+        </div>
+    </div>
+</main>
+
+<footer>
+    <p>© <span id="year">2026</span> <span data-lang-en>Vasiliy Sholkov</span><span data-lang-ru lang="ru">Василий Шолков</span> · <a href="https://a2c.by/" target="_blank" rel="noopener noreferrer">A2 Consulting</a></p>
+    <p class="footer-slogan">
+        <span data-lang-en>Turning industrial data into strategic decisions.</span>
+        <span data-lang-ru lang="ru">Превращаю промышленные данные в стратегические решения.</span>
+    </p>
+</footer>
+
+<script>
+(function () {
+    'use strict';
+
+    var META = {
+        en: {
+            title: 'Page Not Found | Vasiliy Sholkov',
+            desc: 'The page you are looking for does not exist. Return to the main page.',
+            btn: 'RU',
+            btnLabel: 'Switch language to Russian'
+        },
+        ru: {
+            title: 'Страница не найдена | Василий Шолков',
+            desc: 'Запрашиваемая страница не существует. Вернитесь на главную.',
+            btn: 'EN',
+            btnLabel: 'Переключить язык на английский'
+        }
+    };
+
+    var html = document.documentElement;
+    var btnLabel = document.getElementById('langBtnLabel');
+    var btn = document.getElementById('langBtn');
+    var descTag = document.querySelector('meta[name="description"]');
+
+    function initialLang() {
+        var fromUrl = new URLSearchParams(location.search).get('lang');
+        return (fromUrl === 'ru' || fromUrl === 'en') ? fromUrl : 'en';
+    }
+
+    function apply(lang) {
+        html.lang = lang;
+        html.setAttribute('data-lang', lang);
+
+        btnLabel.textContent = META[lang].btn;
+        btn.setAttribute('aria-label', META[lang].btnLabel);
+        document.title = META[lang].title;
+        if (descTag) descTag.setAttribute('content', META[lang].desc);
+    }
+
+    btn.addEventListener('click', function () {
+        apply(html.getAttribute('data-lang') === 'ru' ? 'en' : 'ru');
+    });
+
+    try { localStorage.removeItem('lang'); } catch (e) { /* ignore */ }
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    apply(initialLang());
+})();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,10 @@
+# robots.txt — персональная визитка Василия Шолкова
+# https://vsholkov-tech.github.io/
+
+User-agent: *
+Allow: /
+
+# Служебные файлы индексировать не нужно
+Disallow: /404.html
+
+Sitemap: https://vsholkov-tech.github.io/sitemap.xml

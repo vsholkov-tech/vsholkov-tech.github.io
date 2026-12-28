@@ -34,11 +34,16 @@
     <meta name="twitter:description" content="DWH, BI and AI/ML for Manufacturing, Construction and Retail.">
     <meta name="twitter:image" content="https://vsholkov-tech.github.io/og-image.jpg?v=3">
     <link rel="canonical" href="https://vsholkov-tech.github.io/">
+    <!-- hreflang: русская версия — та же страница с ?lang=ru.
+         x-default указывает на английскую, она открывается по умолчанию. -->
+    <link rel="alternate" hreflang="en" href="https://vsholkov-tech.github.io/">
+    <link rel="alternate" hreflang="ru" href="https://vsholkov-tech.github.io/?lang=ru">
+    <link rel="alternate" hreflang="x-default" href="https://vsholkov-tech.github.io/">
 
     <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
     <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
     <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
-    <link rel="preload" as="image" href="photo.png" fetchpriority="high">
+    <link rel="preload" as="image" href="photo.webp" imagesrcset="photo.webp 1x, photo@2x.webp 2x" imagesizes="320px" fetchpriority="high">
 
     <!-- Язык выставляется ДО отрисовки: иначе видна «вспышка» другого языка.
          Страница ВСЕГДА открывается на английском. Выбор переключателя
@@ -60,24 +65,62 @@
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
-      "@type": "Person",
-      "name": "Vasiliy Sholkov",
-      "alternateName": "Василий Шолков",
-      "jobTitle": "Business Development Manager",
-      "worksFor": { "@type": "Organization", "name": "A2 Consulting", "url": "https://a2c.by" },
-      "email": "mailto:v.sholkov@a2c.by",
-      "telephone": "+375293730703",
-      "image": "photo.png",
-      "sameAs": [
-        "https://www.linkedin.com/in/vasiliysholkov/",
-        "https://t.me/SholkovVasiliy"
-      ],
-      "knowsAbout": [
-        "Data Warehousing", "Business Intelligence", "AI/ML", "RPA",
-        "Data Governance", "IT/OT Integration",
-        "Manufacturing Analytics", "Construction Technology", "Retail Analytics"
-      ],
-      "knowsLanguage": ["en", "ru"]
+      "@graph": [
+        {
+          "@type": "Person",
+          "@id": "https://vsholkov-tech.github.io/#person",
+          "name": "Vasiliy Sholkov",
+          "alternateName": "Василий Шолков",
+          "url": "https://vsholkov-tech.github.io/",
+          "jobTitle": "Business Development Manager",
+          "description": "Business Development Manager at A2 Consulting. I help manufacturing, construction and retail enterprises turn data into profit with DWH, BI and AI/ML.",
+          "worksFor": { "@id": "https://vsholkov-tech.github.io/#a2" },
+          "email": "mailto:v.sholkov@a2c.by",
+          "telephone": "+375293730703",
+          "image": "https://vsholkov-tech.github.io/photo.png",
+          "address": {
+            "@type": "PostalAddress",
+            "addressLocality": "Minsk",
+            "addressCountry": "BY"
+          },
+          "alumniOf": {
+            "@type": "CollegeOrUniversity",
+            "name": "Belarusian National Technical University"
+          },
+          "sameAs": [
+            "https://www.linkedin.com/in/vasiliysholkov/",
+            "https://t.me/SholkovVasiliy"
+          ],
+          "knowsAbout": [
+            "Data Warehousing", "Business Intelligence", "AI/ML", "RPA",
+            "Data Governance", "IT/OT Integration",
+            "Manufacturing Analytics", "Construction Technology", "Retail Analytics"
+          ],
+          "knowsLanguage": ["en", "ru"]
+        },
+        {
+          "@type": "Organization",
+          "@id": "https://vsholkov-tech.github.io/#a2",
+          "name": "A2 Consulting",
+          "url": "https://a2c.by/",
+          "logo": "https://vsholkov-tech.github.io/a2.png",
+          "address": {
+            "@type": "PostalAddress",
+            "streetAddress": "ул. Куйбышева, 35/1",
+            "addressLocality": "Минск",
+            "addressCountry": "BY"
+          }
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://vsholkov-tech.github.io/#website",
+          "url": "https://vsholkov-tech.github.io/",
+          "name": "Vasiliy Sholkov — Business Development Manager",
+          "inLanguage": ["en", "ru"],
+          "about": { "@id": "https://vsholkov-tech.github.io/#person" },
+          "publisher": { "@id": "https://vsholkov-tech.github.io/#person" }
+        }
+      ]
     }
     </script>
 
@@ -86,9 +129,13 @@
             --bg-color: #0f172a;
             --text-main: #f8fafc;
             --text-muted: #a4b3c8;    /* было #94a3b8 — подняли контраст */
-            --accent-color: #3b82f6;  /* акцент для линий/рамок */
-            --accent-text: #60a5fa;   /* акцент для ТЕКСТА (5.75:1 на карточке) */
-            --accent-hover: #2563eb;
+            --brand-color: #074F7F;   /* фирменный синий A2 Consulting. На тёмном фоне даёт
+                                         всего 2.07:1, поэтому в тёмной вёрстке не используется —
+                                         остаётся для печати и светлых поверхностей */
+            --accent-color: #4DA8E5;  /* тот же тон H=204°, осветлённый под тёмный фон:
+                                         6.84:1 к фону, 5.61:1 к карточке — проходит AA для текста */
+            --accent-text: #4DA8E5;   /* акцент для ТЕКСТА */
+            --accent-hover: #56BBFF;  /* наведение светлее, а не темнее: на тёмном фоне темнить нельзя */
             --card-bg: #1e293b;
             --border-color: #64748b;  /* карточки отделяются от фона только рамкой (фон к фону 1.22:1),
                                          поэтому рамка проходит порог 3:1 и к фону, и к карточке */
@@ -146,9 +193,9 @@
             z-index: -1;
             pointer-events: none;
             background:
-                radial-gradient(42% 42% at 18% 22%, rgba(59, 130, 246, 0.18), transparent 68%),
-                radial-gradient(38% 38% at 80% 58%, rgba(167, 139, 250, 0.14), transparent 68%),
-                radial-gradient(46% 46% at 52% 92%, rgba(56, 189, 248, 0.12), transparent 70%);
+                radial-gradient(42% 42% at 18% 22%, rgba(77, 168, 229, 0.18), transparent 68%),
+                radial-gradient(38% 38% at 80% 58%, rgba(90, 140, 235, 0.14), transparent 68%),
+                radial-gradient(46% 46% at 52% 92%, rgba(86, 187, 255, 0.12), transparent 70%);
             animation: aurora-drift 30s ease-in-out infinite alternate;
             will-change: transform;
         }
@@ -255,8 +302,8 @@
             object-fit: cover;
             object-position: top center;
             border-radius: 20px;
-            box-shadow: 0 0 40px rgba(59, 130, 246, 0.2);
-            border: 2px solid rgba(59, 130, 246, 0.3);
+            box-shadow: 0 0 40px rgba(77, 168, 229, 0.2);
+            border: 2px solid rgba(77, 168, 229, 0.3);
             display: block;
         }
 
@@ -267,11 +314,11 @@
             font-weight: 800;
             margin-bottom: 5px;
             letter-spacing: -0.03em;
-            background: linear-gradient(to right, #60a5fa, #a78bfa);
+            background: linear-gradient(to right, #4DA8E5, #a78bfa);
             -webkit-background-clip: text;
             background-clip: text;
             -webkit-text-fill-color: transparent;
-            color: #60a5fa; /* фолбэк, если градиентный текст не поддержан */
+            color: #4DA8E5; /* фолбэк, если градиентный текст не поддержан */
         }
 
         .job-title {
@@ -387,7 +434,7 @@
         .about-text strong { color: var(--text-main); }
 
         .highlight-box {
-            background-color: rgba(59, 130, 246, 0.1);
+            background-color: rgba(77, 168, 229, 0.1);
             border-left: 4px solid var(--accent-color);
             padding: 20px;
             border-radius: 0 8px 8px 0;
@@ -403,13 +450,24 @@
             margin-bottom: 60px;
         }
 
-        .impact-title { text-align: center; font-size: 1.5rem; margin-bottom: 30px; color: var(--text-main); }
+        /* justify-content обязателен: базовый h2 — flex-контейнер, и в нём
+           text-align: center не центрирует, выравнивание задаёт flex. */
+        .impact-title { justify-content: center; text-align: center; font-size: 1.5rem; margin-bottom: 12px; color: var(--text-main); }
+
+        .impact-sub {
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            max-width: 620px;
+            margin: 0 auto 30px;
+        }
 
         .impact-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
 
         .impact-item {
-            text-align: center;
-            padding: 30px 20px 20px;
+            display: flex;
+            flex-direction: column;
+            padding: 26px 22px 22px;
             background-color: rgba(255, 255, 255, 0.02);
             border-radius: 8px;
             border: 1px solid rgba(255, 255, 255, 0.08);
@@ -428,16 +486,71 @@
             border-radius: 0 0 3px 3px;
         }
 
-        .impact-item h4 {
-            color: var(--text-main);
-            margin-bottom: 12px;
-            font-size: 1.1rem;
+        /* Отрасль — над заголовком кейса */
+        .case-industry {
+            font-size: 0.72rem;
             text-transform: uppercase;
-            letter-spacing: 1px;
+            letter-spacing: 1.2px;
+            color: var(--accent-text);
+            font-weight: 700;
+            margin-bottom: 10px;
         }
 
-        .impact-item p { font-size: 0.95rem; color: var(--text-muted); }
-        .impact-item strong { color: #6ee7b7; }
+        .impact-item h4 {
+            color: var(--text-main);
+            margin-bottom: 16px;
+            font-size: 1.08rem;
+            line-height: 1.35;
+        }
+
+        .case-row { margin-bottom: 13px; }
+
+        .case-label {
+            display: block;
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            letter-spacing: 0.8px;
+            color: var(--text-muted);
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .case-row p { font-size: 0.92rem; color: var(--text-muted); }
+
+        /* Результат прижат к низу карточки — карточки выравниваются по высоте */
+        .case-result {
+            margin-top: auto;
+            padding-top: 14px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .case-result p { font-size: 0.95rem; color: var(--text-main); }
+
+        .case-result strong { color: #6ee7b7; }
+
+        .case-link {
+            display: inline-block;
+            margin-top: 12px;
+            font-size: 0.88rem;
+            color: var(--accent-text);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .case-link:hover { text-decoration: underline; }
+
+        /* Пометка об авторстве проектов — одна на весь блок */
+        .cases-note {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 24px;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .cases-note img { height: 18px; width: auto; }
 
         .impact-clients {
             margin-top: 28px;
@@ -450,6 +563,67 @@
 
         .impact-clients a { color: var(--accent-text); text-decoration: none; font-weight: 600; }
         .impact-clients a:hover { text-decoration: underline; }
+
+        /* Reviews — отзывы клиентов A2 Consulting */
+        .reviews-section { margin-bottom: 60px; }
+
+        /* justify-content обязателен: базовый h2 — flex-контейнер, и в нём
+           text-align: center не центрирует, выравнивание задаёт flex. */
+        .reviews-title { justify-content: center; text-align: center; font-size: 1.5rem; margin-bottom: 30px; }
+
+        .reviews-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+
+        .review-card {
+            display: flex;
+            flex-direction: column;
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-left: 3px solid var(--accent-color);
+            border-radius: 8px;
+            padding: 22px 20px;
+            margin: 0;
+        }
+
+        /* Кавычка как декоративный глиф. ::before не попадает в дерево
+           доступности, поэтому скринридер её не читает. */
+        .review-card::before {
+            content: "\201C";
+            display: block;
+            font-size: 2.6rem;
+            line-height: 0.8;
+            color: var(--accent-color);
+            margin-bottom: 6px;
+            font-family: Georgia, 'Times New Roman', serif;
+        }
+
+        .review-text {
+            font-size: 0.93rem;
+            color: var(--text-main);
+            font-style: italic;
+            margin-bottom: 16px;
+        }
+
+        .review-author {
+            margin-top: auto;
+            padding-top: 14px;
+            border-top: 1px solid var(--border-color);
+        }
+
+        .review-name { display: block; font-weight: 700; color: var(--text-main); font-size: 0.92rem; margin-bottom: 3px; }
+
+        .review-role { display: block; font-size: 0.82rem; color: var(--text-muted); line-height: 1.45; }
+
+        .review-date { display: block; font-size: 0.76rem; color: var(--text-muted); opacity: 0.8; margin-top: 4px; }
+
+        .reviews-source {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .reviews-source a { color: var(--accent-text); text-decoration: none; font-weight: 600; }
+        .reviews-source a:hover { text-decoration: underline; }
 
         /* Key Facts */
         .facts-section { margin-bottom: 60px; }
@@ -478,11 +652,11 @@
             font-weight: 800;
             line-height: 1.1;
             letter-spacing: -0.03em;
-            background: linear-gradient(to right, #60a5fa, #a78bfa);
+            background: linear-gradient(to right, #4DA8E5, #a78bfa);
             -webkit-background-clip: text;
             background-clip: text;
             -webkit-text-fill-color: transparent;
-            color: #60a5fa; /* фолбэк без градиента */
+            color: #4DA8E5; /* фолбэк без градиента */
             margin-bottom: 10px;
         }
 
@@ -735,11 +909,22 @@
             transition: background-color .25s ease;
         }
 
-        .save-contact:hover { background-color: rgba(59, 130, 246, 0.15); }
+        .save-contact:hover { background-color: rgba(77, 168, 229, 0.15); }
+
+        .contact-cta {
+            display: inline-block;
+            width: auto;
+            margin: 20px 0 6px;
+            font-size: 1.05rem;
+            padding: 14px 30px;
+        }
 
         .contact-note { font-size: 0.9rem; color: var(--text-muted); margin-top: 14px; }
 
-        footer {
+        /* Только футер страницы. Без прямого дочернего селектора это правило
+           перебивало <footer class="review-author"> внутри цитат: добавляло
+           центрирование, рамку сверху и 80px вертикальных отступов. */
+        body > footer {
             text-align: center;
             padding: 30px 20px 50px;
             color: var(--text-muted);
@@ -747,8 +932,8 @@
             border-top: 1px solid var(--border-color);
         }
 
-        footer a { color: var(--accent-text); text-decoration: none; font-weight: 600; }
-        footer a:hover { text-decoration: underline; }
+        body > footer a { color: var(--accent-text); text-decoration: none; font-weight: 600; }
+        body > footer a:hover { text-decoration: underline; }
 
         .footer-slogan { margin-top: 6px; font-size: 0.85rem; opacity: 0.8; }
 
@@ -775,6 +960,7 @@
                 margin: 0 auto;
             }
             .impact-grid { grid-template-columns: 1fr; }
+            .reviews-grid { grid-template-columns: 1fr; }
             .impact-section { padding: 30px 20px; }
             .contact-note { display: none; }
             .lang-switch { top: 10px; right: 10px; padding: 6px 12px; }
@@ -794,7 +980,7 @@
         }
 
         @media (min-width: 851px) and (max-width: 1000px) {
-            .impact-grid { grid-template-columns: repeat(2, 1fr); }
+            .impact-grid, .reviews-grid { grid-template-columns: repeat(2, 1fr); }
         }
 
         @media (max-width: 560px) {
@@ -822,7 +1008,7 @@
             html, body { background: #fff; color: #111; }
             body::before { display: none; } /* сияние на печати = грязь на бумаге */
             body::after { display: none; }  /* световые линии — тоже */
-            .cta-group, .qr-code-container, .save-contact, .lang-switch, .sticky-cta { display: none !important; }
+            .cta-group, .contact-cta, .qr-code-container, .save-contact, .lang-switch, .sticky-cta { display: none !important; }
             .impact-section { background: #fff; }
             .logos-container img { filter: grayscale(1) brightness(0.4); }
         }
@@ -857,7 +1043,8 @@
     <!-- Hero -->
     <header>
         <div class="hero-image">
-            <img src="photo.png" alt="Vasiliy Sholkov, Business Development Manager at A2 Consulting"
+            <img src="photo.webp" srcset="photo@2x.webp 2x"
+                 alt="Vasiliy Sholkov, Business Development Manager at A2 Consulting"
                  width="408" height="612" fetchpriority="high">
         </div>
         <div class="hero-content">
@@ -903,7 +1090,7 @@
                     <span data-lang-ru lang="ru">Сейчас</span>
                 </div>
                 <div class="logos-container">
-                    <img src="a2.png" alt="A2 Consulting — current employer" width="1858" height="672" loading="lazy" decoding="async">
+                    <img src="a2.png" alt="A2 Consulting — current employer" width="360" height="130" loading="lazy" decoding="async">
                 </div>
             </div>
 
@@ -943,40 +1130,213 @@
         </div>
     </section>
 
-    <!-- Impact -->
-    <section class="impact-section" aria-labelledby="impact-heading">
+    <!-- Impact: реальные проекты A2 Consulting с официальными результатами.
+         Все формулировки взяты со страниц проектов на a2c.by — ссылка в каждой карточке.
+         Личное участие не заявляется: это проекты компании, в которых я участвую как BDM. -->
+    <section class="impact-section" id="cases" aria-labelledby="impact-heading">
         <h2 id="impact-heading" class="impact-title">
-            <span data-lang-en>Recent Impact</span>
-            <span data-lang-ru lang="ru">Последний кейс</span>
+            <span data-lang-en>Client Cases</span>
+            <span data-lang-ru lang="ru">Кейсы клиентов</span>
         </h2>
+        <p class="impact-sub">
+            <span data-lang-en>Three projects delivered by A2 Consulting. Figures and wording come from the official project pages — each card links to its source.</span>
+            <span data-lang-ru lang="ru">Три проекта A2 Consulting. Цифры и формулировки — с официальных страниц проектов; ссылка на источник в каждой карточке.</span>
+        </p>
+
         <div class="impact-grid">
             <div class="impact-item">
-                <h4 data-lang-en>The Challenge</h4>
-                <h4 data-lang-ru lang="ru">Задача</h4>
-                <p data-lang-en>A manufacturing plant was drowning in raw production data. Generating reports took days, and managers had no real-time visibility.</p>
-                <p data-lang-ru lang="ru">Завод тонул в необработанных производственных данных. На подготовку отчётов уходили дни, а у руководителей не было картины в реальном времени.</p>
+                <div class="case-industry">
+                    <span data-lang-en>Food manufacturing</span>
+                    <span data-lang-ru lang="ru">Пищевая промышленность</span>
+                </div>
+                <h4>
+                    <span data-lang-en>Brest Meat Processing Plant</span>
+                    <span data-lang-ru lang="ru">Брестский мясокомбинат</span>
+                </h4>
+                <div class="case-row">
+                    <span class="case-label"><span data-lang-en>Problem</span><span data-lang-ru lang="ru">Проблема</span></span>
+                    <p>
+                        <span data-lang-en>Analytics was assembled by hand from 1C exports and Excel files. A consolidated report took days, manual errors were likely, and there was no single view of profitability.</span>
+                        <span data-lang-ru lang="ru">Аналитика собиралась вручную из выгрузок 1С и Excel. Консолидированный отчёт занимал дни, были возможны ручные ошибки, единой картины доходности не существовало.</span>
+                    </p>
+                </div>
+                <div class="case-row">
+                    <span class="case-label"><span data-lang-en>Solution</span><span data-lang-ru lang="ru">Решение</span></span>
+                    <p>
+                        <span data-lang-en>The «Wholesale Sales Analysis» application on Qlik Sense, integrated with 1C:Enterprise 8.3 — 10 functional blocks.</span>
+                        <span data-lang-ru lang="ru">Приложение «Анализ оптовых продаж» на Qlik Sense с интеграцией с 1С:Предприятие 8.3 — 10 функциональных блоков.</span>
+                    </p>
+                </div>
+                <div class="case-result">
+                    <span class="case-label"><span data-lang-en>Result</span><span data-lang-ru lang="ru">Результат</span></span>
+                    <p>
+                        <span data-lang-en>Reporting time went from <strong>several days to several minutes</strong>; managers got real-time data without asking IT.</span>
+                        <span data-lang-ru lang="ru">Подготовка аналитики — с <strong>нескольких дней до нескольких минут</strong>; руководители получили данные в реальном времени без обращения в ИТ.</span>
+                    </p>
+                    <a class="case-link" href="https://a2c.by/projects/pishchevaya-promyshlennost-/avtomatizatsiya-analitiki-optovykh-prodazh-vnedrenie-bi-platformy-dlya-oao-brestskiy-myasokombinat/" target="_blank" rel="noopener noreferrer">
+                        <span data-lang-en>Read the case on a2c.by →</span>
+                        <span data-lang-ru lang="ru">Читать кейс на a2c.by →</span>
+                    </a>
+                </div>
             </div>
+
             <div class="impact-item">
-                <h4 data-lang-en>My Action</h4>
-                <h4 data-lang-ru lang="ru">Что сделал</h4>
-                <p data-lang-en>Implemented a centralized Data Warehouse (DWH) and Qlik BI dashboards, connecting shop-floor sensors with executive KPIs.</p>
-                <p data-lang-ru lang="ru">Внедрил централизованное хранилище данных (DWH) и дашборды Qlik BI, связав данные с цеха с KPI руководства.</p>
+                <div class="case-industry">
+                    <span data-lang-en>Heavy industry · Metal service</span>
+                    <span data-lang-ru lang="ru">Тяжёлая промышленность · металлосервис</span>
+                </div>
+                <h4>
+                    <span data-lang-en>A GROUP West</span>
+                    <span data-lang-ru lang="ru">ООО «А ГРУПП Запад»</span>
+                </h4>
+                <div class="case-row">
+                    <span class="case-label"><span data-lang-en>Problem</span><span data-lang-ru lang="ru">Проблема</span></span>
+                    <p>
+                        <span data-lang-en>A report in 1C took more than 30 minutes. Flexible analytics was missing, and every new data slice required IT involvement.</span>
+                        <span data-lang-ru lang="ru">Отчёт в 1С формировался больше 30 минут. Гибкой аналитики не было, каждый новый разрез требовал участия ИТ.</span>
+                    </p>
+                </div>
+                <div class="case-row">
+                    <span class="case-label"><span data-lang-en>Solution</span><span data-lang-ru lang="ru">Решение</span></span>
+                    <p>
+                        <span data-lang-en>A BI application with data integrated directly from 1C, replacing routine manual exports.</span>
+                        <span data-lang-ru lang="ru">BI-приложение с интеграцией данных напрямую из 1С вместо регулярных ручных выгрузок.</span>
+                    </p>
+                </div>
+                <div class="case-result">
+                    <span class="case-label"><span data-lang-en>Result</span><span data-lang-ru lang="ru">Результат</span></span>
+                    <p>
+                        <span data-lang-en>Access to reporting went from <strong>30+ minutes to a few seconds</strong>; manual exports eliminated.</span>
+                        <span data-lang-ru lang="ru">Доступ к отчётности — с <strong>30+ минут до нескольких секунд</strong>; ручные выгрузки исключены.</span>
+                    </p>
+                    <a class="case-link" href="https://a2c.by/projects/tyazhelaya-promyshlennost/kak-my-uskorili-dostup-k-dannym-dlya-metalloservisnoy-kompanii/" target="_blank" rel="noopener noreferrer">
+                        <span data-lang-en>Read the case on a2c.by →</span>
+                        <span data-lang-ru lang="ru">Читать кейс на a2c.by →</span>
+                    </a>
+                </div>
             </div>
+
             <div class="impact-item">
-                <h4 data-lang-en>The Result</h4>
-                <h4 data-lang-ru lang="ru">Результат</h4>
-                <p data-lang-en>Reduced reporting time by <strong>80%</strong>, provided real-time OEE visibility and saved thousands of man-hours annually.</p>
-                <p data-lang-ru lang="ru">Сократил время подготовки отчётности на <strong>80%</strong>, обеспечил видимость OEE в реальном времени и сэкономил тысячи человеко-часов в год.</p>
+                <div class="case-industry">
+                    <span data-lang-en>Construction · Commercial real estate</span>
+                    <span data-lang-ru lang="ru">Строительство · коммерческая недвижимость</span>
+                </div>
+                <h4>
+                    <span data-lang-en>Aurora Holding</span>
+                    <span data-lang-ru lang="ru">Холдинг «Аврора»</span>
+                </h4>
+                <div class="case-row">
+                    <span class="case-label"><span data-lang-en>Problem</span><span data-lang-ru lang="ru">Проблема</span></span>
+                    <p>
+                        <span data-lang-en>Data was collected by hand from scattered Excel reports, which slowed analysis and made management decisions harder.</span>
+                        <span data-lang-ru lang="ru">Данные собирались вручную из разрозненных Excel-отчётов — это замедляло анализ и усложняло управленческие решения.</span>
+                    </p>
+                </div>
+                <div class="case-row">
+                    <span class="case-label"><span data-lang-en>Solution</span><span data-lang-ru lang="ru">Решение</span></span>
+                    <p>
+                        <span data-lang-en>The mobile «KPI — Executive Tablet» app on Qlik Sense: 30+ financial and operational metrics, branded to the holding's style.</span>
+                        <span data-lang-ru lang="ru">Мобильное приложение «KPI – Планшет руководителя» на Qlik Sense: 30+ финансовых и операционных показателей, брендирование под стиль холдинга.</span>
+                    </p>
+                </div>
+                <div class="case-result">
+                    <span class="case-label"><span data-lang-en>Result</span><span data-lang-ru lang="ru">Результат</span></span>
+                    <p>
+                        <span data-lang-en>A <strong>single version of data 24/7</strong> from a smartphone; manual consolidated reporting eliminated.</span>
+                        <span data-lang-ru lang="ru"><strong>Единая версия данных 24/7</strong> со смартфона; ручная подготовка сводной отчётности исключена.</span>
+                    </p>
+                    <a class="case-link" href="https://a2c.by/projects/stroitelstvo/mobilnyy-kpi-dashbord-dlya-upravlyayushchey-kompanii-kholdinga-avrora/" target="_blank" rel="noopener noreferrer">
+                        <span data-lang-en>Read the case on a2c.by →</span>
+                        <span data-lang-ru lang="ru">Читать кейс на a2c.by →</span>
+                    </a>
+                </div>
             </div>
         </div>
 
-        <!-- Публичная клиентская база A2 Consulting — проверяемый факт, а не личный кейс -->
+        <p class="cases-note">
+            <img src="a2.png" alt="A2 Consulting" width="50" height="18" loading="lazy" decoding="async">
+            <span data-lang-en>Projects delivered by A2 Consulting. My role — business development, not the engineering team.</span>
+            <span data-lang-ru lang="ru">Проекты реализованы A2 Consulting. Моя роль — развитие бизнеса, а не команда внедрения.</span>
+        </p>
+
+        <!-- Публичная клиентская база A2 Consulting — проверяемый факт, а не личный кейс.
+             Список сверен со страницей a2c.by/company/brands/ (94 компании). -->
         <p class="impact-clients">
             <span data-lang-en>As part of A2 Consulting, I work with projects for companies such as</span>
             <span data-lang-ru lang="ru">В составе A2 Consulting я работаю с проектами для компаний, среди которых</span>
-            <a href="https://a2c.by/company/brands/" target="_blank" rel="noopener noreferrer">Белоруснефть, Санта Бремор, Евроопт, ГУМ, ЦУМ, МТС, Сбер Банк</a>
+            <a href="https://a2c.by/company/brands/" target="_blank" rel="noopener noreferrer">Белоруснефть, ГУМ, ЦУМ, МТС, Сбер Банк, Санта, Русагро, Додо Пицца</a>
             <span data-lang-en>and other market leaders in Belarus and the CIS.</span>
             <span data-lang-ru lang="ru">и другие лидеры рынка Беларуси и СНГ.</span>
+        </p>
+    </section>
+
+    <!-- Отзывы клиентов A2 Consulting. Тексты дословные со страницы
+         a2c.by/company/reviews/. Это отзывы о компании, а не обо мне лично —
+         атрибуция указана полностью, ничего не приписано. -->
+    <section class="reviews-section" id="reviews" aria-labelledby="reviews-heading">
+        <h2 id="reviews-heading" class="reviews-title">
+            <span data-lang-en>What Clients Say About A2 Consulting</span>
+            <span data-lang-ru lang="ru">Что клиенты говорят об A2 Consulting</span>
+        </h2>
+        <div class="reviews-grid">
+            <blockquote class="review-card">
+                <p class="review-text">
+                    <span data-lang-en>We have been working with A2 Consulting for over 10 years — and throughout that time the company has remained our reliable partner in developing business analytics.</span>
+                    <span data-lang-ru lang="ru">С «A2 Консалтинг» мы работаем уже более 10 лет — и всё это время компания остаётся нашим надёжным партнёром в развитии бизнес-аналитики.</span>
+                </p>
+                <footer class="review-author">
+                    <span class="review-name">Роман Сакович</span>
+                    <span class="review-role">
+                        <span data-lang-en>Data Management &amp; Analytics Manager, OMA</span>
+                        <span data-lang-ru lang="ru">Менеджер по управлению данными и анализу, ОМА</span>
+                    </span>
+                    <span class="review-date">
+                        <span data-lang-en>13 February 2026</span>
+                        <span data-lang-ru lang="ru">13 февраля 2026</span>
+                    </span>
+                </footer>
+            </blockquote>
+
+            <blockquote class="review-card">
+                <p class="review-text">
+                    <span data-lang-en>We have been working with A2C for almost five years. I can state that the quality of the specialists the company provided has always met our expectations.</span>
+                    <span data-lang-ru lang="ru">Мы работаем с компанией A2C уже почти пять лет. Могу констатировать, что качество специалистов, которых нам предоставляла компания, всегда соответствовало нашим ожиданиям.</span>
+                </p>
+                <footer class="review-author">
+                    <span class="review-name">Юлий Гольдберг</span>
+                    <span class="review-role">
+                        <span data-lang-en>Head of Practice, GlowByte Group</span>
+                        <span data-lang-ru lang="ru">Руководитель направления, ГК ГлоуБайт</span>
+                    </span>
+                    <span class="review-date">
+                        <span data-lang-en>27 February 2026</span>
+                        <span data-lang-ru lang="ru">27 февраля 2026</span>
+                    </span>
+                </footer>
+            </blockquote>
+
+            <blockquote class="review-card">
+                <p class="review-text">
+                    <span data-lang-en>The A2 Consulting team delivered, within a tight timeframe, a project for RUE Beltamozhservice to replace foreign software used for the periodic updating of the customs data warehouse. The project included migrating data and ETL processes from proprietary products to an open-source technology stack.</span>
+                    <span data-lang-ru lang="ru">Команда А2 Консалтинг в сжатые сроки реализовала для РУП «Белтаможсервис» проект по импортозамещению программного обеспечения периодического обновления хранилища данных таможенной информации. В ходе проекта была проведена миграция данных и ETL-процессов с проприетарных продуктов на open-source стек технологий.</span>
+                </p>
+                <footer class="review-author">
+                    <span class="review-name">Вадим Сурков</span>
+                    <span class="review-role">
+                        <span data-lang-en>Project Manager, Digitalization Office, RUE Beltamozhservice</span>
+                        <span data-lang-ru lang="ru">Руководитель проекта, Офис цифровизации РУП "БЕЛТАМОЖСЕРВИС"</span>
+                    </span>
+                    <span class="review-date">
+                        <span data-lang-en>20 March 2026</span>
+                        <span data-lang-ru lang="ru">20 марта 2026</span>
+                    </span>
+                </footer>
+            </blockquote>
+        </div>
+        <p class="reviews-source">
+            <span data-lang-en>Quotes from the official review page —</span>
+            <span data-lang-ru lang="ru">Цитаты с официальной страницы отзывов —</span>
+            <a href="https://a2c.by/company/reviews/" target="_blank" rel="noopener noreferrer">a2c.by/company/reviews</a>
         </p>
     </section>
 
@@ -995,17 +1355,17 @@
                 </div>
             </div>
             <div class="fact-item">
-                <div class="fact-number">96</div>
+                <div class="fact-number">94</div>
                 <div class="fact-label">
-                    <span data-lang-en>companies in the client portfolio of A2 Consulting</span>
-                    <span data-lang-ru lang="ru">компаний в клиентском портфеле A2 Consulting</span>
+                    <span data-lang-en>companies in the public client list of A2 Consulting</span>
+                    <span data-lang-ru lang="ru">компании в публичном списке клиентов A2 Consulting</span>
                 </div>
             </div>
             <div class="fact-item">
-                <div class="fact-number">31</div>
+                <div class="fact-number">28</div>
                 <div class="fact-label">
-                    <span data-lang-en>technology partners: Qlik, Power BI, Tableau, ClickHouse and more</span>
-                    <span data-lang-ru lang="ru">технологический партнёр: Qlik, Power BI, Tableau, ClickHouse и другие</span>
+                    <span data-lang-en>technologies and platforms in the partner stack: Qlik, Power BI, Tableau, ClickHouse and more</span>
+                    <span data-lang-ru lang="ru">технологий и платформ в партнёрском стеке: Qlik, Power BI, Tableau, ClickHouse и другие</span>
                 </div>
             </div>
             <div class="fact-item">
@@ -1332,13 +1692,18 @@
         </div>
         <div class="contact-details">
             <h3 id="contact-heading">
-                <span data-lang-en>Let's Discuss Your Project</span>
-                <span data-lang-ru lang="ru">Обсудим ваш проект?</span>
+                <span data-lang-en>Let's discuss your business challenge</span>
+                <span data-lang-ru lang="ru">Давайте обсудим вашу бизнес-задачу</span>
             </h3>
             <p>
-                <span data-lang-en>Ready to unlock the value of your data?</span>
-                <span data-lang-ru lang="ru">Готовы раскрыть ценность ваших данных?</span>
+                <span data-lang-en>Tell me what you are trying to solve — I will come back with how data, BI or AI can help.</span>
+                <span data-lang-ru lang="ru">Расскажите, какую задачу решаете — вернусь с ответом, как здесь помогут данные, BI или AI.</span>
             </p>
+
+            <a class="btn-primary contact-cta" href="https://calendly.com/vasiliy-sholkov/30min" target="_blank" rel="noopener noreferrer">
+                <span data-lang-en>Book a 30-minute call</span>
+                <span data-lang-ru lang="ru">Записаться на 30-минутный звонок</span>
+            </a>
             <div class="contact-line">
                 <svg class="contact-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"
                      stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
